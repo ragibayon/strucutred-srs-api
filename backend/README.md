@@ -316,10 +316,10 @@ Successful responses follow this schema:
     "input_tokens": 0,
     "output_tokens": 0,
     "total_tokens": 0,
-    "total_duration_ns": 0,
-    "load_duration_ns": 0,
-    "prompt_eval_duration_ns": 0,
-    "eval_duration_ns": 0
+    "total_duration_seconds": 0.0,
+    "load_duration_seconds": 0.0,
+    "prompt_eval_duration_seconds": 0.0,
+    "eval_duration_seconds": 0.0
   }
 }
 ```

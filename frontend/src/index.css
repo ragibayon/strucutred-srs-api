@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+html {
+  background-color: theme('colors.paper');
+}
+
+body {
+  font-family: theme('fontFamily.sans');
+  color: theme('colors.ink.800');
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: 'ss01', 'cv11';
+}
+
+::selection {
+  background-color: theme('colors.teal.50');
+  color: theme('colors.teal.700');
+}
+
+/* Slim, neutral scrollbars to match the engineering-doc aesthetic */
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: theme('colors.ink.200') transparent;
+}
+.scrollbar-thin::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: theme('colors.ink.200');
+  border-radius: 4px;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background: theme('colors.ink.300');
+}
+
+/* Subtle background grid texture on the empty-state pane */
+.bg-grid {
+  background-image:
+    linear-gradient(theme('colors.ink.100') 1px, transparent 1px),
+    linear-gradient(90deg, theme('colors.ink.100') 1px, transparent 1px);
+  background-size: 32px 32px;
+  background-position: -1px -1px;
+}

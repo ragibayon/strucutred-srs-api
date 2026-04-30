@@ -7,8 +7,8 @@ from app.errors import (
     ModelTimeoutError,
     SrsGenerationError,
 )
-from app.schemas import ChatRequest, ChatResponse
-from app.services.llm.agent import run_agent
+from app.schemas import ChatRequest, ChatResponse, RawChatResponse
+from app.services.llm.agent import run_agent, run_raw_llm
 from app.services.llm.model import MODEL_NAME
 
 router = APIRouter()
@@ -56,5 +56,37 @@ def chat(req: ChatRequest):
     return ChatResponse(
         structured_srs=result.structured_response.structured_srs,
         rationale=result.structured_response.rationale,
+        llm_metrics=result.llm_metrics,
+    )
+
+
+@router.post("/srs/raw", response_model=RawChatResponse)
+def raw_chat(req: ChatRequest):
+    prompt = req.prompt.strip()
+    logger.info(
+        "API request received method=POST path=/srs/raw model=%s raw_prompt_chars=%s trimmed_prompt_chars=%s",
+        MODEL_NAME,
+        len(req.prompt),
+        len(prompt),
+    )
+    if not prompt:
+        logger.warning(
+            "Rejected /srs/raw request because prompt was empty after trimming"
+        )
+        raise InvalidPromptError()
+
+    try:
+        result = run_raw_llm(prompt)
+    except TimeoutError as exc:
+        logger.warning("LLM request timed out for /srs/raw", exc_info=exc)
+        raise ModelTimeoutError() from exc
+    except Exception as exc:
+        logger.exception("Unhandled error while generating raw SRS output")
+        raise SrsGenerationError() from exc
+
+    logger.info("Completed API request method=POST path=/srs/raw model=%s", MODEL_NAME)
+    return RawChatResponse(
+        model_name=MODEL_NAME,
+        content=result.content,
         llm_metrics=result.llm_metrics,
     )

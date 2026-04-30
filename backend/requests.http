@@ -1,6 +1,7 @@
 @host = http://127.0.0.1:8000
 @contentType = application/json
 
+###
 ### Root
 GET {{host}}/
 Accept: {{contentType}}
@@ -11,11 +12,31 @@ GET {{host}}/health
 Accept: {{contentType}}
 
 ###
-### SRS
+### SRS Structured
 POST {{host}}/srs
 Content-Type: {{contentType}}
 Accept: {{contentType}}
 
 {
   "prompt": "# 1. Introduction\n\nThis document specifies the requirements for the development of a Smart House called DigitalHome (DH). The system allows residents to manage security, environmental controls, lighting, and small appliances through a web interface.\n\n# 2. Users\n\nGeneral users can monitor and control the home environment. A technician can configure the system, establish user accounts, and start or stop system operation.\n\n# 3. Functional Requirements\n\nThe system shall support thermostats, humidistats, contact sensors, alarms, and programmable power switches. Users shall be able to monitor and control temperature, humidity, security, and appliance state from a web-ready device.\n\n# 4. Non-Functional Requirements\n\nThe system shall update environmental displays at least every two seconds, support authentication, provide daily backups, and restore data from the most recent backup after failures.\n\n# 5. References\n\nThe system shall follow relevant IEEE standards and use Transport Layer Security for secure communications."
+}
+
+###
+### SRS Raw
+POST {{host}}/srs/raw
+Content-Type: {{contentType}}
+Accept: {{contentType}}
+
+{
+  "prompt": "# 1. Introduction\n\nThis document specifies the requirements for the development of a Smart House called DigitalHome (DH). The system allows residents to manage security, environmental controls, lighting, and small appliances through a web interface.\n\n# 2. Users\n\nGeneral users can monitor and control the home environment. A technician can configure the system, establish user accounts, and start or stop system operation.\n\n# 3. Functional Requirements\n\nThe system shall support thermostats, humidistats, contact sensors, alarms, and programmable power switches. Users shall be able to monitor and control temperature, humidity, security, and appliance state from a web-ready device.\n\n# 4. Non-Functional Requirements\n\nThe system shall update environmental displays at least every two seconds, support authentication, provide daily backups, and restore data from the most recent backup after failures.\n\n# 5. References\n\nThe system shall follow relevant IEEE standards and use Transport Layer Security for secure communications."
+}
+
+###
+### Validation Error
+POST {{host}}/srs/raw
+Content-Type: {{contentType}}
+Accept: {{contentType}}
+
+{
+  "prompt": "   "
 }
